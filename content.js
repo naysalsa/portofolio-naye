@@ -1,0 +1,333 @@
+/* EDIT FILE INI SAJA.
+   1. Taruh file di folder assets yang sesuai.
+   2. Tulis nama filenya di sini, di antara tanda kutip.
+   Karya baru = salin satu baris { ... }, tempel di bawahnya, ganti isinya.
+   Nama file sebaiknya tanpa spasi. Huruf besar/kecil harus sama persis. */
+window.CONFIG = {
+  photo: "naye.jpeg",
+  linkedin:
+    "https://www.linkedin.com/in/nayla-salsabila-19b404415?utm_source=share_via&utm_content=profile&utm_medium=member_ios",
+  instagram: "https://instagram.com/naysabiila_",
+  email: "salsanay0716@gmail.com",
+
+  logos: {
+    Canva: "canva.png",
+    "Alight Motion": "alightmotion.png",
+    CapCut: "capcut.png",
+  },
+
+  education: [
+    // ["jenjang", "nama sekolah/kampus", "tahun"]
+    ["High School", "MAN 1 Yogyakarta", "2022 - 2025"],
+    ["University", "Universitas Ahmad Dahlan", "2025 - now"],
+  ],
+
+  videos: [
+    // assets/videos/   shape: "landscape" atau "portrait"; poster (thumbnail) boleh kosong
+    {
+      poster: "cover1.png",
+      url: "https://drive.google.com/file/d/1CCO69DQykMWmufGiXRtzyhIfU10DAeYN/view?usp=sharing",
+      shape: "landscape",
+      title: "Bumper Acara Sehari Menjadi Dahlan Muda",
+      note: "Bumper",
+    },
+    {
+      poster: "cover2.png",
+      url: "https://drive.google.com/file/d/1SxP9w7c2Nd17-fd1M_U2bZijrQEleXO7/view?usp=sharing",
+      shape: "landscape",
+      title: "Bumper Talkshow Sehari Menjadi Dahlan Muda",
+      note: "Bumper",
+    },
+    {
+      poster: "cover3.png",
+      url: "https://drive.google.com/file/d/1cPOLf08AXPsFSoE0stm2ywmTUhkf7zAx/view?usp=sharing",
+      shape: "landscape",
+      title: "Juara 1 Subtema Short Video Kelas B",
+      note: "Video Lomba",
+    },
+    {
+      poster: "cover4.png",
+      url: "https://drive.google.com/file/d/1IPT6vaP4vUgDQzJZpooIEjwkgvnkRUQW/view?usp=sharing",
+      shape: "landscape",
+      title: "",
+      note: "Video Dokumenatsi Kegiatan",
+    },
+    {
+      poster: "cover5.png",
+      url: "https://www.instagram.com/share/ET42BE3gt",
+      shape: "landscape",
+      title: "Senam & Outbound Panitia P2K Pusat 2026",
+      note: "Video Dokumenatsi Kegiatan",
+    },
+
+    {
+      poster: "cover12.png",
+      url: "https://www.instagram.com/share/HElKomyQ3",
+      shape: "portrait",
+      title: "Can't wait to meet maba UAD 2026",
+      note: "Video Konten Event",
+    },
+    {
+      poster: "cover8.png",
+      url: "https://www.instagram.com/share/FGuhs4BBV",
+      shape: "portrait",
+      title: "Dahlan Muda, let the fun begin🎧📸",
+      note: "Video Konten Event",
+    },
+    {
+      poster: "cover7.png",
+      url: "https://www.instagram.com/share/H8zrWWm3o",
+      shape: "landscape",
+      title: "Take my hand, close your eyes…",
+      note: "Video Konten Event",
+    },
+    {
+      poster: "cover6.png",
+      url: "https://www.instagram.com/share/F4fJbCGJ1",
+      shape: "landscape",
+      title: "✨ Welcome to On Boarding All Crew P2K 2026.",
+      note: "Video Konten Event",
+    },
+    {
+      poster: "cover9.png",
+      url: "https://www.instagram.com/share/EBifGPa_h",
+      shape: "portrait",
+      title: "Sponsor Event",
+      note: "Video Konten Event",
+    },
+    {
+      poster: "cover10.png",
+      url: "https://www.instagram.com/share/G7-GLAUIx",
+      shape: "portrait",
+      title: "Sponsor Event",
+      note: "Video Konten Event",
+    },
+    {
+      poster: "cover11.png",
+      url: "https://drive.google.com/file/d/1QdVbeETK9V7u6TkJKHQVFf3DwdVrNvrU/view?usp=sharing",
+      shape: "portrait",
+      title: "Undangan Tirakatan",
+      note: "Video Animasi",
+    },
+    {
+      poster: "cover14.png",
+      url: "https://drive.google.com/file/d/1aluxqVPl63C7Lea4QxNIDc9jN8ERAvDU/view?usp=drive_link",
+      shape: "portrait",
+      title: "Twibbon MENARIK #5",
+      note: "Twibbon",
+    },
+    {
+      poster: "cover13.png",
+      url: "https://drive.google.com/file/d/1VL2FHQUxluWUg7UgG_DEwjOHW9Rtk8Uw/view?usp=drive_link",
+      shape: "portrait",
+      title: "Twibbon TDAYS 2027",
+      note: "Twibbon",
+    },
+  ],
+
+  designs: [
+    {
+      file: "assets/designs/pmb/uad/slide 1.jpg",
+      slides: [
+        "assets/designs/pmb/uad/slide 2.jpg",
+        "assets/designs/pmb/uad/slide 3.jpg",
+      ],
+      title: "Kenapa Harus UAD?",
+      note: "other",
+    },
+    {
+      file: "assets/designs/pmb/brosur/cover brosur.png",
+      slides: [
+        "assets/designs/pmb/brosur/hal 2.png",
+        "assets/designs/pmb/brosur/hal 3.png",
+        "assets/designs/pmb/brosur/hal 4.png",
+      ],
+      title: "Brosur Semua Bisa Kuliah di UAD",
+      note: "other",
+    },
+    {
+      file: "assets/designs/pmb/calling all siswa kelas 12/slide 1.png",
+      slides: ["assets/designs/pmb/calling all siswa kelas 12/slide 2.png"],
+      title: "Calling all siswa kelas 12",
+      note: "Feeds @pmb_uad",
+      url: "https://www.instagram.com/share/E5XiCp2lD",
+    },
+    {
+      file: "assets/designs/pmb/h-7/slide 1.png",
+      slides: ["assets/designs/pmb/h-7/slide 2.png"],
+      title: "H-7 Sehari Menjadi Dahlan Muda",
+      note: "other",
+    },
+    {
+      file: "assets/designs/pmb/h-1.png",
+      title: "H-1 Sehari Menjadi Dahlan Muda",
+      note: "feeds @pmb_uad",
+      url: "https://www.instagram.com/share/Oy3rNPwL4",
+    },
+    {
+      file: "assets/designs/pmb/smdm/1 - SEHARI MENJADI DAHLAN MUDA.png",
+      slides: [
+        "assets/designs/pmb/smdm/2 - SEHARI MENJADI DAHLAN MUDA.jpg",
+        "assets/designs/pmb/smdm/3 - SEHARI MENJADI DAHLAN MUDA.jpg",
+        "assets/designs/pmb/smdm/4 - SEHARI MENJADI DAHLAN MUDA.jpg",
+        "assets/designs/pmb/smdm/5 - SEHARI MENJADI DAHLAN MUDA.jpg",
+        "assets/designs/pmb/smdm/6 - SEHARI MENJADI DAHLAN MUDA.jpg",
+        "assets/designs/pmb/smdm/7 - SEHARI MENJADI DAHLAN MUDA.jpg",
+        "assets/designs/pmb/smdm/8 - SEHARI MENJADI DAHLAN MUDA.jpg",
+        "assets/designs/pmb/smdm/9 - SEHARI MENJADI DAHLAN MUDA.jpg",
+        "assets/designs/pmb/smdm/10 - SEHARI MENJADI DAHLAN MUDA.jpg",
+        "assets/designs/pmb/smdm/11 - SEHARI MENJADI DAHLAN MUDA.jpg",
+        "assets/designs/pmb/smdm/12 - SEHARI MENJADI DAHLAN MUDA.jpg",
+        "assets/designs/pmb/smdm/13 - SEHARI MENJADI DAHLAN MUDA.jpg",
+        "assets/designs/pmb/smdm/14 - SEHARI MENJADI DAHLAN MUDA.jpg",
+        "assets/designs/pmb/smdm/15 - SEHARI MENJADI DAHLAN MUDA.jpg",
+        "assets/designs/pmb/smdm/16 - SEHARI MENJADI DAHLAN MUDA.jpg",
+        "assets/designs/pmb/smdm/18 - SEHARI MENJADI DAHLAN MUDA.jpg",
+        "assets/designs/pmb/smdm/19 - SEHARI MENJADI DAHLAN MUDA.jpg",
+        "assets/designs/pmb/smdm/20 - SEHARI MENJADI DAHLAN MUDA.jpg",
+        "assets/designs/pmb/smdm/21 - SEHARI MENJADI DAHLAN MUDA.jpg",
+      ],
+      title: "Dokumentasi Sehari Menjadi Dahlan Muda",
+      note: "feeds @pmb_uad",
+      url: "https://www.instagram.com/share/FWGtxP1wU",
+    },
+    {
+      file: "assets/designs/pmb/KK.png",
+      title: "Konten fun",
+      note: "feeds @pmb_uad",
+      url: "https://www.instagram.com/share/EJ7_8u0nX",
+    },
+    {
+      file: "assets/designs/pmb/wisuda.png",
+      title: "Wisuda Periode 1 2026/2027",
+      note: "feeds @baa_uad",
+      url: "",
+    },
+    {
+      file: "assets/designs/pmb/idcard.png",
+      title: "ID Card Creative Team PMB",
+      note: "other",
+    },
+    {
+      file: "assets/designs/pmb/ppp/slide 1.png",
+      slides: ["assets/designs/pmb/ppp/slide 2.png"],
+      title: "PMB Pendidikan Profesi Psikologi",
+      note: "feeds @pmb_uad",
+      url: "https://www.instagram.com/share/EK4fK6rur",
+    },
+    {
+      file: "assets/designs/pmb/prodi/slide 1.png",
+      slides: ["assets/designs/pmb/prodi/slide 2.png"],
+      title: "Seporsi MIE AYAM Sebelum Menentukan Masa Depan",
+      note: "feeds @pmb_uad",
+      url: "https://www.instagram.com/share/HldUVCRUz",
+    },
+    {
+      file: "assets/designs/pmb/mengapa uad/slide 1.png",
+      slides: ["assets/designs/pmb/mengapa uad/slide 2.png"],
+      title: "Mengapa harus UAD?",
+      note: "feeds @pmb_uad",
+      url: "https://www.instagram.com/share/FZd1w6oGr",
+    },
+    {
+      file: "assets/designs/pmb/story/s1.png",
+      title: "Pembukaan PMB UAD 2027",
+      note: "other",
+    },
+    {
+      file: "assets/designs/pmb/story/s2.png",
+      title: "Milad Mu'alimin",
+      note: "Instastory @pmb_uad",
+    },
+    {
+      file: "assets/designs/pmb/story/s3.png",
+      title: "Live tiktok PMB UAD",
+      note: "Instastory @pmb_uad",
+    },
+    {
+      file: "assets/designs/pmb/hari guru/slide 1.png",
+      slides: ["assets/designs/pmb/hari guru/slide 2.png"],
+      title: "Beasiswa Hari Guru",
+      note: "feeds @pmb_uad",
+      url: "https://www.instagram.com/share/IFppHQJGl",
+    },
+    {
+      file: "assets/designs/pmb/typography/slide 1.png",
+      slides: [
+        "assets/designs/pmb/typography/slide 2.png",
+        "assets/designs/pmb/typography/slide 3.png",
+        "assets/designs/pmb/typography/slide 4.png",
+      ],
+      title: "Beyond Knowledge Towards Impact",
+      note: "feeds @pmb_uad",
+      url: "https://www.instagram.com/share/OgAPbPlIs",
+    },
+    {
+      file: "assets/designs/menarik/menarik 1.png",
+      title: "Twibbon MENARIK #5",
+      note: "@menarikseason5_hmif",
+      url: "https://www.instagram.com/share/E5XiCp2lD",
+    },
+    {
+      file: "assets/designs/menarik/menarik 2.png",
+      title: "Pamflet MENARIK #5",
+      note: "Instastory @menarikseason5_hmif",
+    },
+    {
+      file: "assets/designs/tdays/tdays 2.png",
+      title: "Twibbon TDAYS 2027",
+      note: "@tdays_fti",
+      url: "",
+    },
+    {
+      file: "assets/designs/tdays/tdays 1.png",
+      title: "Pamflet TDAYS 2027",
+      note: "@tdays_fti",
+      url: "https://www.instagram.com/share/EE5X7WTgQ",
+    },
+    {
+      file: "assets/designs/p2k/1.png",
+      slides: [
+        "assets/designs/p2k/1.png",
+        "assets/designs/p2k/1.png",
+        "assets/designs/p2k/1.png",
+      ],
+      title: "Filosofi Logo",
+      note: "feeds @p2k_uad",
+      url: "https://www.instagram.com/share/H3xkzxJ_M",
+    },
+    {
+      file: "assets/designs/p2k/timeline.png",
+      title: "Timeline P2K UAD 2026",
+      note: "feeds @p2k_uad",
+      url: "https://www.instagram.com/share/F1HrsyqEZ",
+    },
+    {
+      file: "assets/designs/p2k/twb.png",
+      title: "QR Code Twibbon P2K UAD 2026",
+      note: "feeds @p2k_uad",
+      url: "https://www.instagram.com/share/NYi_ppLxb",
+    },
+  ],
+
+  photos: [
+    // assets/photos/
+    { file: "9.jpg" },
+    { file: "10.jpg" },
+    { file: "11.jpg" },
+    { file: "12.jpg" },
+    { file: "13.jpg" },
+    { file: "14.jpg" },
+    { file: "15.jpg" },
+    { file: "16.jpg" },
+    { file: "18.jpg" },
+    { file: "19.jpg" },
+    { file: "20.jpg" },
+    { file: "2.jpg" },
+    { file: "3.jpg" },
+    { file: "4.jpg" },
+    { file: "6.jpg" },
+    { file: "7.jpg" },
+    { file: "8.jpg" },
+  ],
+};
