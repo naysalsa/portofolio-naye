@@ -253,8 +253,8 @@
         box-shadow: 0 10px 26px -8px var(--pink);
       }
       .btn:hover {
-        translate: 0 -3px;
-        rotate: -2deg;
+        translate: 0 -2px;
+        rotate: 0deg;
       }
       .badge {
         display: inline-block;
@@ -3330,8 +3330,8 @@
       header .theme{position:relative;overflow:hidden}
       header .theme.flip{animation:theme-flip .55s cubic-bezier(.3,1.4,.3,1)}
       @keyframes theme-flip{40%{transform:rotate(160deg) scale(1.18)}}
-      /* magnetic + shine buttons */
-      .btn{position:relative;overflow:hidden;will-change:transform}
+      /* shine buttons (smooth hover only) */
+      .btn{position:relative;overflow:hidden;transition:translate .35s cubic-bezier(.25,.8,.25,1),rotate .35s cubic-bezier(.25,.8,.25,1),background .3s ease,border-color .3s ease,color .3s ease,box-shadow .3s ease}
       .btn::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.38) 50%,transparent 65%);transform:translateX(-120%);transition:transform .6s ease;pointer-events:none}
       .btn:hover::after{transform:translateX(120%)}
       /* tilt targets */
@@ -3638,13 +3638,43 @@ header .ico:hover{rotate:0deg;background:rgba(255,255,255,.2)}
 #island-play:hover{transform:none}
 .mark{transition:background .3s ease!important}
 </style>
+
+<style>
+/* ===== v38: no magnetic jitter, single custom cursor, locker slide+sound ===== */
+/* smooth hover only, nothing follows the cursor */
+.btn,#contact .btn,.foot nav a,.foot-actions .btn,.foot-social .btn,.finale-tap .tapout-btn{
+  transition:translate .35s cubic-bezier(.25,.8,.25,1),background .3s ease,border-color .3s ease,color .3s ease,box-shadow .3s ease!important}
+.btn:hover,#contact .btn:hover{translate:0 -2px;rotate:0deg}
+.foot nav a{transition:color .3s ease!important}
+.foot nav a:hover{translate:none;transform:none}
+.finale-tap .tapout-btn:hover{translate:0 -1px!important}
+.polaroid{transition:transform .45s cubic-bezier(.25,.8,.25,1)}
+/* thin line below tap-out: move down, more breathing room */
+.finale-tap{padding-bottom:34px}
+.foot-grid{margin-top:10px;padding-top:34px}
+/* locker door: slide-out then swing */
+.locker-door{transition:transform .8s cubic-bezier(.3,1.15,.35,1),filter .3s ease}
+.locker.open .locker-door{transform:perspective(900px) translateX(-6px) rotateY(-108deg)}
+@media (prefers-reduced-motion:reduce){.locker-door{transition:none}}
+/* SINGLE custom cursor: original pink arrow + Nayla label replaces native.
+   Native hidden only on fine-pointer desktop where custom cursor runs,
+   including the ID-card gate. Touch/small screens keep native/no cursor. */
+@media (hover:hover) and (pointer:fine) and (min-width:1025px){
+  html.custom,html.custom body,html.custom #gate,html.custom #gate *,
+  html.custom a,html.custom button,html.custom .tile,html.custom .locker-door,
+  html.custom #idcard,html.custom .sticker,html.custom input,html.custom textarea{cursor:none!important}
+  #cur{z-index:200}
+}
+@media (prefers-reduced-motion:reduce){
+  .btn,.polaroid{transition:none!important}
+}
+</style>
 </head>
   <body>
     <canvas id="bg-canvas" aria-hidden="true"></canvas>
     <div id="bg-contours" aria-hidden="true"></div>
     <div id="gate" role="dialog" aria-modal="true" aria-label="Scan Naye's ID card to enter">
       <div class="gate-scene">
-        <div class="peer gate-peer" style="--c: #d91e6b" aria-hidden="true"><span>Naye ✦</span></div>
         <p class="gate-kicker">Naye · Creative Portfolio</p>
         <h1 class="gate-title">Hi, I’m Naye. <em>Scan me in?</em></h1>
         <p class="gate-sub">
@@ -4798,24 +4828,18 @@ header .ico:hover{rotate:0deg;background:rgba(255,255,255,.2)}
             py = y;
           }
           root.classList.add("custom");
-          const t = e.target.closest(".tile,a,button,.sel");
+          const t = e.target.closest("#idcard,.tile,a,button,.sel");
           label.textContent = !t
             ? "Nayla"
-            : t.matches(".tile")
+            : t.matches("#idcard")
+              ? "Scan ✦"
+              : t.matches(".tile")
               ? t.closest("#videos")
                 ? "Play"
                 : "View"
               : t.matches("a,button")
                 ? "Click"
                 : "Select";
-          if (e.timeStamp - last > 45) {
-            last = e.timeStamp;
-            const d = document.createElement("i");
-            d.className = "trail";
-            d.style.cssText = `left:${x}px;top:${y}px`;
-            document.body.append(d);
-            setTimeout(() => d.remove(), 500);
-          }
           $("#art").style.transform =
             `translate(${(x / innerWidth - 0.5) * -14}px,${(y / innerHeight - 0.5) * -14}px)`;
         });
@@ -4823,8 +4847,8 @@ header .ico:hover{rotate:0deg;background:rgba(255,255,255,.2)}
           root.classList.remove("custom"),
         );
         (function loop() {
-          px += (x - px) * 0.3;
-          py += (y - py) * 0.3;
+          px += (x - px) * 0.45;
+          py += (y - py) * 0.45;
           c.style.transform = `translate(${px}px,${py}px)`;
           requestAnimationFrame(loop);
         })();
@@ -5175,15 +5199,7 @@ header .ico:hover{rotate:0deg;background:rgba(255,255,255,.2)}
           b.classList.remove("flip"); void b.offsetWidth; b.classList.add("flip");
         }));
         if (!reduced && fine) {
-          /* magnetic buttons */
-          document.querySelectorAll(".btn:not(#contact .btn)").forEach(el => {
-            el.addEventListener("pointermove", e => {
-              const r = el.getBoundingClientRect();
-              el.style.transform = `translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.28}px)`;
-            });
-            el.addEventListener("pointerleave", () => el.style.transform = "");
-          });
-          /* tilt polaroid + lockers */
+          /* tilt polaroid (smooth, no magnetic) */
           document.querySelectorAll(".polaroid").forEach(el => {
             el.addEventListener("pointermove", e => {
               const r = el.getBoundingClientRect();
@@ -5192,16 +5208,6 @@ header .ico:hover{rotate:0deg;background:rgba(255,255,255,.2)}
             });
             el.addEventListener("pointerleave", () => el.style.transform = "");
           });
-          /* subtle spark trail */
-          let last = 0;
-          addEventListener("pointermove", e => {
-            const now = performance.now();
-            if (now - last < 90) return; last = now;
-            const sp = document.createElement("span");
-            sp.className = "trail-spark"; sp.textContent = "✦";
-            sp.style.left = e.clientX + "px"; sp.style.top = e.clientY + "px";
-            document.body.append(sp); setTimeout(() => sp.remove(), 780);
-          }, {passive:true});
           /* marquee speed follows scroll velocity */
           const mq = document.querySelector(".marquee div");
           let lastY = scrollY;
@@ -5293,7 +5299,7 @@ header .ico:hover{rotate:0deg;background:rgba(255,255,255,.2)}
   const onScrollNav=()=>nav&&nav.classList.toggle("scrolled",scrollY>140);
   addEventListener("scroll",onScrollNav,{passive:true});onScrollNav();
 
-  /* hero parallax + magnetic stickers */
+  /* hero parallax (smooth, no magnetic) */
   if(!reduced && fine && home){
     const art=$("#art"), pol=$(".polaroid"), stickers=$$("#home .sticker"), peer=$(".hero-peer");
     let raf=0;
@@ -5302,11 +5308,10 @@ header .ico:hover{rotate:0deg;background:rgba(255,255,255,.2)}
         const r=home.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
         if(art)art.style.transform=`translate(${x*10}px,${y*8}px)`;
         if(pol)pol.style.transform=`perspective(900px) rotateY(${x*6}deg) rotateX(${-y*6}deg)`;
-        stickers.forEach((st,i)=>{const d=(i+1)*7;st.style.translate=`${x*d}px ${y*d}px`;});
         if(peer)peer.style.translate=`${x*-14}px ${y*-10}px`;
       });
     },{passive:true});
-    home.addEventListener("pointerleave",()=>{if(art)art.style.transform="";if(pol)pol.style.transform="";stickers.forEach(st=>st.style.translate="");if(peer)peer.style.translate="";});
+    home.addEventListener("pointerleave",()=>{if(art)art.style.transform="";if(pol)pol.style.transform="";if(peer)peer.style.translate="";});
   }
 
   /* locker sparkles on open */
@@ -5402,6 +5407,56 @@ header .ico:hover{rotate:0deg;background:rgba(255,255,255,.2)}
       const items=exp.querySelectorAll("li");if(items.length){const last=items[items.length-1];exp.style.setProperty("--tl-h",Math.max(0,last.offsetTop+36-36)+"px");}}
   };
   addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(drive);}},{passive:true});drive();
+})();
+</script>
+
+<script>
+/* v38 locker: slide-open feel + synthesized click sound (no audio file) */
+(() => {
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let actx = null;
+  const click = (open) => {
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      if (actx.state === "suspended") actx.resume();
+      const t = actx.currentTime;
+      // metallic latch: short filtered noise burst + body thunk
+      const dur = 0.09, buf = actx.createBuffer(1, actx.sampleRate * dur, actx.sampleRate);
+      const d = buf.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 2.2);
+      const src = actx.createBufferSource(); src.buffer = buf;
+      const bp = actx.createBiquadFilter(); bp.type = "bandpass";
+      bp.frequency.value = open ? 2600 : 1900; bp.Q.value = 1.1;
+      const g = actx.createGain();
+      g.gain.setValueAtTime(0.22, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      src.connect(bp).connect(g).connect(actx.destination); src.start(t);
+      const osc = actx.createOscillator(), og = actx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(open ? 210 : 160, t);
+      osc.frequency.exponentialRampToValueAtTime(open ? 120 : 90, t + 0.14);
+      og.gain.setValueAtTime(0.12, t);
+      og.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
+      osc.connect(og).connect(actx.destination); osc.start(t); osc.stop(t + 0.18);
+      if (open) { // soft creak as door swings
+        const c = actx.createOscillator(), cg = actx.createGain();
+        c.type = "triangle";
+        c.frequency.setValueAtTime(620, t + 0.05);
+        c.frequency.exponentialRampToValueAtTime(880, t + 0.34);
+        cg.gain.setValueAtTime(0.0001, t + 0.05);
+        cg.gain.exponentialRampToValueAtTime(0.018, t + 0.16);
+        cg.gain.exponentialRampToValueAtTime(0.0001, t + 0.38);
+        c.connect(cg).connect(actx.destination); c.start(t + 0.05); c.stop(t + 0.4);
+      }
+    } catch (e) {}
+  };
+  document.querySelectorAll(".locker-door").forEach(door => {
+    door.addEventListener("click", () => {
+      const locker = door.closest(".locker");
+      // class already toggled by main handler; read new state
+      requestAnimationFrame(() => click(locker.classList.contains("open")));
+    });
+  });
 })();
 </script>
 </body>
