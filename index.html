@@ -3669,10 +3669,60 @@ header .ico:hover{rotate:0deg;background:rgba(255,255,255,.2)}
   .btn,.polaroid{transition:none!important}
 }
 </style>
+
+<style>
+/* ===== v39: pink orbit + planet arc (adapted, not copied) ===== */
+main{position:relative;z-index:1}
+#planet-orb{position:fixed;left:50%;bottom:0;width:min(120vmax,1400px);aspect-ratio:1;border-radius:50%;
+  pointer-events:none;z-index:0;opacity:.85;will-change:transform,opacity;
+  transform:translate(-50%,62%);
+  background:
+    radial-gradient(circle at 50% 0%,rgba(255,255,255,.55),transparent 42%),
+    radial-gradient(circle at 72% 18%,rgba(255,183,213,.8),transparent 46%),
+    radial-gradient(circle at 24% 30%,rgba(252,58,135,.55),transparent 52%),
+    linear-gradient(180deg,#ff8fbe 0%,#fc3a87 34%,#c9185f 68%,#7c1d4e 100%);
+  box-shadow:0 -30px 120px -20px rgba(252,58,135,.55),inset 0 24px 60px rgba(255,255,255,.35),inset 0 -60px 90px rgba(80,8,45,.45)}
+#planet-orb::after{content:"";position:absolute;inset:3.5%;border-radius:50%;
+  border:1.5px dashed rgba(255,255,255,.35)}
+:root[data-theme="dark"] #planet-orb{opacity:.7}
+#home{overflow:visible}
+#art{position:relative}
+#art .polaroid{position:relative;z-index:2}
+.orbit{position:absolute;left:50%;top:50%;border-radius:50%;pointer-events:none;z-index:1;
+  border:1.5px dashed color-mix(in srgb,var(--pink) 55%,transparent)}
+.orbit.o1{width:118%;aspect-ratio:1;translate:-50% -50%;animation:orbit-spin 36s linear infinite}
+.orbit.o2{width:142%;aspect-ratio:1;translate:-50% -50%;border-style:solid;border-color:color-mix(in srgb,var(--pink) 26%,transparent);
+  animation:orbit-spin-rev 54s linear infinite}
+.orbit .chip{position:absolute;left:50%;top:0;translate:-50% -50%;white-space:nowrap;
+  background:#2b1622;color:#fff;font-size:.72rem;font-weight:800;padding:5px 11px;border-radius:999px;
+  box-shadow:0 8px 20px -8px rgba(43,10,30,.55)}
+.orbit .chip.c2{top:auto;bottom:0;translate:-50% 50%}
+.orbit .chip.c3{left:0;top:50%;translate:-50% -50%}
+.orbit .chip.c4{left:auto;right:0;top:50%;translate:50% -50%}
+.orbit .dot{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--pink);
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--pink) 25%,transparent)}
+.orbit .dot.d1{left:14%;top:8%}.orbit .dot.d2{right:10%;bottom:14%;background:#ffb3d1}
+.orbit .spk{position:absolute;color:var(--pink);font-size:15px}
+.orbit .spk.s1{right:16%;top:6%}.orbit .spk.s2{left:8%;bottom:18%}
+@keyframes orbit-spin{from{rotate:0deg}to{rotate:360deg}}
+@keyframes orbit-spin-rev{from{rotate:360deg}to{rotate:0deg}}
+.orbit.o1 .chip{animation:orbit-spin-rev 36s linear infinite}
+.orbit.o2 .chip{animation:orbit-spin 54s linear infinite}
+#art:hover .orbit,#art:hover .orbit .chip{animation-play-state:paused}
+@media(max-width:767px){
+  .orbit.o1{width:106%}.orbit.o2{width:122%}
+  .orbit .chip{font-size:.62rem;padding:4px 8px}
+  #planet-orb{width:150vmax}
+}
+@media(prefers-reduced-motion:reduce){
+  .orbit,.orbit .chip{animation:none!important}
+}
+</style>
 </head>
   <body>
     <canvas id="bg-canvas" aria-hidden="true"></canvas>
     <div id="bg-contours" aria-hidden="true"></div>
+    <div id="planet-orb" aria-hidden="true"></div>
     <div id="gate" role="dialog" aria-modal="true" aria-label="Scan Naye's ID card to enter">
       <div class="gate-scene">
         <p class="gate-kicker">Naye · Creative Portfolio</p>
@@ -3783,6 +3833,8 @@ header .ico:hover{rotate:0deg;background:rgba(255,255,255,.2)}
           ><a class="btn" href="#contact">Get in Touch</a>
         </div>
         <div class="art" id="art">
+          <div class="orbit o2" aria-hidden="true"><span class="chip c3">CapCut</span><span class="chip c4">Alight Motion</span><span class="dot d2"></span><span class="spk s2">✦</span></div>
+          <div class="orbit o1" aria-hidden="true"><span class="chip">Figma</span><span class="chip c2">Canva</span><span class="dot d1"></span><span class="spk s1">✧</span></div>
           <div class="polaroid sel">
             <span class="tape"></span>
             <div class="photo" id="photo">Your photo</div>
@@ -5457,6 +5509,28 @@ header .ico:hover{rotate:0deg;background:rgba(255,255,255,.2)}
       requestAnimationFrame(() => click(locker.classList.contains("open")));
     });
   });
+})();
+</script>
+
+<script>
+/* v39 planet arc: rises right + zooms as you scroll hero -> about */
+(() => {
+  const orb=document.querySelector("#planet-orb"), about=document.querySelector("#about");
+  if(!orb||!about) return;
+  const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduced){orb.style.opacity=".35";return;}
+  let cur=0,target=0,raf=0;
+  const calc=()=>{const end=Math.max(1,about.offsetTop-innerHeight*.35);
+    target=Math.min(1,Math.max(0,scrollY/end));kick();};
+  const render=()=>{raf=0;cur+=(target-cur)*.07;
+    const p=cur,e=p*p*(3-2*p);
+    orb.style.transform=`translate(calc(-50% + ${e*36}vw),${62-e*46}%) scale(${1+e*.75})`;
+    orb.style.opacity=String(.85-e*.5);
+    if(Math.abs(target-cur)>.0005) kick();};
+  const kick=()=>{if(!raf)raf=requestAnimationFrame(render);};
+  addEventListener("scroll",calc,{passive:true});
+  addEventListener("resize",calc,{passive:true});
+  calc();render();
 })();
 </script>
 </body>
