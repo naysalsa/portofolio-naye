@@ -3718,11 +3718,68 @@ main{position:relative;z-index:1}
   .orbit,.orbit .chip{animation:none!important}
 }
 </style>
+
+<style>
+/* ===== v40: orb morphs (not flat), locker hinge visible, emoji orbit ===== */
+#planet-orb{width:min(108vmax,1180px);overflow:visible;
+  background:
+    radial-gradient(circle at 38% 12%,rgba(255,255,255,.75),transparent 34%),
+    radial-gradient(circle at 70% 26%,rgba(255,205,226,.85),transparent 30%),
+    radial-gradient(circle at 26% 38%,rgba(255,120,175,.65),transparent 36%),
+    radial-gradient(circle at 62% 58%,rgba(160,20,90,.5),transparent 44%),
+    repeating-radial-gradient(circle at 50% 42%,transparent 0 46px,rgba(255,255,255,.10) 46px 48px,transparent 48px 92px),
+    conic-gradient(from 210deg at 50% 42%,#ff9ec4,#fc3a87 28%,#d91e6b 52%,#8e2458 74%,#ff8fbe);
+  box-shadow:0 -24px 110px -18px rgba(252,58,135,.55),inset 0 26px 60px rgba(255,255,255,.4),inset -50px -70px 110px rgba(70,5,40,.5),inset 40px 30px 80px rgba(255,190,218,.35)}
+#planet-orb::before{content:"";position:absolute;inset:9%;border-radius:50%;
+  border:1.5px solid rgba(255,255,255,.28);
+  background:radial-gradient(circle at 30% 22%,rgba(255,255,255,.35),transparent 38%)}
+#planet-orb::after{inset:18%;border-color:rgba(255,255,255,.22)}
+.orb-ring{position:absolute;left:50%;top:46%;width:128%;aspect-ratio:3.4;border-radius:50%;
+  border:2px dashed rgba(255,210,230,.55);translate:-50% -50%;
+  transform:rotate(calc(-14deg + var(--orb-p,0)*22deg)) scale(calc(1 + var(--orb-p,0)*.12));
+  opacity:calc(.35 + var(--orb-p,0)*.65)}
+.orb-ring.r2{width:112%;aspect-ratio:3.1;border-style:solid;border-color:rgba(255,160,200,.35);
+  transform:rotate(calc(-14deg + var(--orb-p,0)*22deg)) }
+.orb-dot{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ffb3d1 55%,#e7548f);
+  box-shadow:0 6px 18px -4px rgba(140,10,75,.55)}
+.orb-dot.d1{width:4.5%;aspect-ratio:1;left:22%;top:20%}
+.orb-dot.d2{width:3%;aspect-ratio:1;right:20%;top:34%}
+.orb-dot.d3{width:2.2%;aspect-ratio:1;left:38%;top:52%}
+.orb-spk{position:absolute;color:#fff;text-shadow:0 2px 14px rgba(217,30,107,.9);
+  opacity:calc(.25 + var(--orb-p,0)*.75);scale:calc(.7 + var(--orb-p,0)*.7)}
+.orb-spk.s1{left:16%;top:14%;font-size:30px}.orb-spk.s2{right:14%;top:22%;font-size:22px}
+.orb-spk.s3{right:30%;top:8%;font-size:18px}
+/* hero text contrast over the orb */
+#home .role{color:#a11252;font-weight:800;text-shadow:0 1px 0 rgba(255,255,255,.55)}
+:root[data-theme="dark"] #home .role{color:#ffd3e6;text-shadow:0 2px 14px rgba(90,0,45,.8)}
+#home .mute{color:#4a2436;font-weight:600;text-shadow:0 1px 10px rgba(255,220,236,.75)}
+:root[data-theme="dark"] #home .mute{color:#ffe9f3;text-shadow:0 2px 16px rgba(90,0,45,.9)}
+#home h1{text-shadow:0 3px 26px rgba(120,0,60,.35)}
+#home .btn:not(.main){background:rgba(43,22,34,.82);color:#fff;border-color:transparent}
+/* orbit chips emoji only */
+.orbit .chip{font-size:1.05rem;padding:7px 10px;line-height:1;background:rgba(43,22,34,.92)}
+@media(max-width:767px){.orbit .chip{font-size:.9rem;padding:6px 8px}#planet-orb{width:132vmax}}
+/* locker: door slides + hinges, stays visible; inside readable */
+.locker-box{overflow:visible}
+.locker-in{border-radius:14px;background:color-mix(in srgb,var(--blush) 62%,var(--paper));
+  border:1px solid var(--line);transition:padding .6s cubic-bezier(.3,1,.35,1)}
+.locker-in .mute{opacity:1;color:var(--ink)}
+.locker.open .locker-in{padding-left:30%}
+.locker-door{z-index:3;transform-origin:left center;backface-visibility:visible;
+  transition:transform .85s cubic-bezier(.3,1.12,.35,1),filter .3s ease,box-shadow .6s ease}
+.locker.open .locker-door{transform:perspective(900px) translateX(-4px) rotateY(-74deg);
+  box-shadow:18px 10px 34px -12px rgba(90,0,45,.55),inset -16px 0 26px -14px rgba(0,0,0,.6)}
+.locker-box::before{content:"";position:absolute;left:-3px;top:12%;bottom:12%;width:6px;z-index:4;
+  border-radius:99px;opacity:0;transition:opacity .4s;
+  background:repeating-linear-gradient(180deg,#8e2458 0 14px,transparent 14px 30px)}
+.locker.open .locker-box::before{opacity:.9}
+@media(max-width:640px){.locker.open .locker-in{padding-left:34%}}
+</style>
 </head>
   <body>
     <canvas id="bg-canvas" aria-hidden="true"></canvas>
     <div id="bg-contours" aria-hidden="true"></div>
-    <div id="planet-orb" aria-hidden="true"></div>
+    <div id="planet-orb" aria-hidden="true"><span class="orb-ring"></span><span class="orb-ring r2"></span><span class="orb-dot d1"></span><span class="orb-dot d2"></span><span class="orb-dot d3"></span><span class="orb-spk s1">✦</span><span class="orb-spk s2">✧</span><span class="orb-spk s3">✦</span></div>
     <div id="gate" role="dialog" aria-modal="true" aria-label="Scan Naye's ID card to enter">
       <div class="gate-scene">
         <p class="gate-kicker">Naye · Creative Portfolio</p>
@@ -3833,8 +3890,8 @@ main{position:relative;z-index:1}
           ><a class="btn" href="#contact">Get in Touch</a>
         </div>
         <div class="art" id="art">
-          <div class="orbit o2" aria-hidden="true"><span class="chip c3">CapCut</span><span class="chip c4">Alight Motion</span><span class="dot d2"></span><span class="spk s2">✦</span></div>
-          <div class="orbit o1" aria-hidden="true"><span class="chip">Figma</span><span class="chip c2">Canva</span><span class="dot d1"></span><span class="spk s1">✧</span></div>
+          <div class="orbit o2" aria-hidden="true"><span class="chip c3">🎬</span><span class="chip c4">✨</span><span class="dot d2"></span><span class="spk s2">✦</span></div>
+          <div class="orbit o1" aria-hidden="true"><span class="chip">🎨</span><span class="chip c2">📷</span><span class="dot d1"></span><span class="spk s1">✧</span></div>
           <div class="polaroid sel">
             <span class="tape"></span>
             <div class="photo" id="photo">Your photo</div>
@@ -5513,19 +5570,24 @@ main{position:relative;z-index:1}
 </script>
 
 <script>
-/* v39 planet arc: rises right + zooms as you scroll hero -> about */
+/* v40 orb morph: arc -> rises with rings/sparkles -> shrinks to corner accent */
 (() => {
   const orb=document.querySelector("#planet-orb"), about=document.querySelector("#about");
   if(!orb||!about) return;
   const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
   if(reduced){orb.style.opacity=".35";return;}
   let cur=0,target=0,raf=0;
-  const calc=()=>{const end=Math.max(1,about.offsetTop-innerHeight*.35);
+  const smooth=t=>{t=Math.min(1,Math.max(0,t));return t*t*(3-2*t);};
+  const lerp=(a,b,t)=>a+(b-a)*t;
+  const calc=()=>{const end=Math.max(1,about.offsetTop+innerHeight*.55);
     target=Math.min(1,Math.max(0,scrollY/end));kick();};
-  const render=()=>{raf=0;cur+=(target-cur)*.07;
-    const p=cur,e=p*p*(3-2*p);
-    orb.style.transform=`translate(calc(-50% + ${e*36}vw),${62-e*46}%) scale(${1+e*.75})`;
-    orb.style.opacity=String(.85-e*.5);
+  const render=()=>{raf=0;cur+=(target-cur)*.065;
+    const p=cur, e1=smooth(p/.55), e2=smooth((p-.55)/.45);
+    const x=lerp(lerp(0,30,e1),45,e2), y=lerp(lerp(64,20,e1),-34,e2);
+    const sc=lerp(lerp(1,1.16,e1),.34,e2);
+    orb.style.transform=`translate(calc(-50% + ${x}vw),${y}%) scale(${sc}) rotate(${e2*10}deg)`;
+    orb.style.opacity=String(lerp(lerp(.92,.95,e1),.6,e2));
+    orb.style.setProperty("--orb-p",String(Math.max(e1*.6,e2)));
     if(Math.abs(target-cur)>.0005) kick();};
   const kick=()=>{if(!raf)raf=requestAnimationFrame(render);};
   addEventListener("scroll",calc,{passive:true});
