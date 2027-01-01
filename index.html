@@ -3829,7 +3829,8 @@ h2{margin:0 0 16px}
 </style>
 </head>
   <body>
-    <div id="designer-bg"><span class="db-ruler-x" aria-hidden="true"></span><span class="db-ruler-y" aria-hidden="true"></span><span class="db-crop tl" aria-hidden="true"></span><span class="db-crop tr" aria-hidden="true"></span><span class="db-crop bl" aria-hidden="true"></span><span class="db-crop br" aria-hidden="true"></span><span class="db-swatches" role="group" aria-label="Accent colour"><button type="button" data-accent="#fc3a87" style="--sw:#fc3a87" aria-label="Pink accent" title="Pink"></button><button type="button" data-accent="#ff8fbe" style="--sw:#ff8fbe" aria-label="Blush accent" title="Blush"></button><button type="button" data-accent="#1cb4d4" style="--sw:#1cb4d4" aria-label="Cyan accent" title="Cyan"></button><button type="button" data-accent="#c7f137" style="--sw:#c7f137" aria-label="Lime accent" title="Lime"></button></span></div>
+    <div id="designer-bg"><span class="db-ruler-x" aria-hidden="true"></span><span class="db-ruler-y" aria-hidden="true"></span><span class="db-crop tl" aria-hidden="true"></span><span class="db-crop tr" aria-hidden="true"></span><span class="db-crop bl" aria-hidden="true"></span><span class="db-crop br" aria-hidden="true"></span></div>
+    <span class="db-swatches" role="group" aria-label="Accent colour"><button type="button" data-accent="#fc3a87" style="--sw:#fc3a87" aria-label="Pink accent" title="Pink"></button><button type="button" data-accent="#ff8fbe" style="--sw:#ff8fbe" aria-label="Blush accent" title="Blush"></button><button type="button" data-accent="#1cb4d4" style="--sw:#1cb4d4" aria-label="Cyan accent" title="Cyan"></button><button type="button" data-accent="#c7f137" style="--sw:#c7f137" aria-label="Lime accent" title="Lime"></button></span>
     <div id="planet-orb" aria-hidden="true"><span class="orb-ring"></span><span class="orb-ring r2"></span><span class="orb-dot d1"></span><span class="orb-dot d2"></span><span class="orb-dot d3"></span><span class="orb-spk s1">✦</span><span class="orb-spk s2">✧</span><span class="orb-spk s3">✦</span></div>
     <div id="gate" role="dialog" aria-modal="true" aria-label="Scan Naye's ID card to enter">
       <div class="gate-scene">
@@ -5617,7 +5618,7 @@ h2{margin:0 0 16px}
 /* v41 orb: arc rises, then fades/blurs into designer pattern (no shrink) */
 (() => {
   const orb=document.querySelector("#planet-orb"), about=document.querySelector("#about");
-  if(!orb||!about) return;
+  if(!orb||!about||matchMedia("(max-width:767px)").matches) return; // v43 mobile handled below
   const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
   if(reduced){orb.style.opacity=".35";return;}
   let cur=0,target=0,raf=0;
@@ -5676,6 +5677,66 @@ body::after{opacity:.12!important}
 const apply=c=>{root.style.setProperty("--pink",c);btns.forEach(b=>b.classList.toggle("on",b.dataset.accent===c));};
 try{const saved=localStorage.getItem("naye-accent");if(saved)apply(saved);else apply("#fc3a87");}catch(e){apply("#fc3a87");}
 btns.forEach(b=>b.addEventListener("click",()=>{apply(b.dataset.accent);try{localStorage.setItem("naye-accent",b.dataset.accent);}catch(e){}}));})();
+</script>
+
+<style>
+/* ===== v43: locker door clears text, mobile orb slides, palette clickable ===== */
+/* palette: body-level fixed, above main, below gate(100)/cursor(200) */
+.db-swatches{position:fixed;right:18px;top:50%;translate:0 -50%;z-index:70;pointer-events:auto;
+  display:flex;flex-direction:column;gap:8px;padding:10px 8px;border-radius:16px;
+  background:color-mix(in srgb,var(--paper) 82%,transparent);border:1px solid var(--line);
+  box-shadow:0 14px 30px -16px rgba(43,10,30,.45)}
+.db-swatches button{width:24px;height:24px;border-radius:8px;touch-action:manipulation}
+.db-swatches button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+@media(max-width:767px){
+  /* mobile: horizontal pill bottom-left, thumb reachable, clear of to-top (bottom-right) */
+  .db-swatches{top:auto;right:auto;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));
+    translate:none;flex-direction:row;padding:8px 10px;border-radius:999px}
+  .db-swatches button{width:30px;height:30px;border-radius:50%}
+}
+/* locker: door slides fully away to the left edge, inside text fully visible */
+.lockers{max-width:980px}
+.locker-box{aspect-ratio:.86;overflow:visible}
+.locker-in{z-index:2;padding:18px 16px!important}
+.locker.open .locker-in{padding:18px 16px!important}
+.locker-door{z-index:3;background:linear-gradient(165deg,color-mix(in srgb,var(--pink) 72%,#fff),var(--pink) 52%,color-mix(in srgb,var(--pink) 72%,#7a0f42));
+  transition:transform .8s cubic-bezier(.3,1.05,.35,1),opacity .5s ease,filter .3s ease}
+.locker.open .locker-door{transform:translateX(-104%) rotateY(-32deg) scale(.97);opacity:.16;
+  box-shadow:10px 8px 24px -12px rgba(90,0,45,.5)}
+.locker.open .locker-door:hover,.locker.open .locker-door:focus-visible{opacity:.55}
+.locker-box::before{display:none}
+@media(max-width:640px){
+  .locker-box{aspect-ratio:.62}
+  .locker-in,.locker.open .locker-in{padding:12px 10px!important}
+  .locker.open .locker-door{transform:translateX(-106%) rotateY(-32deg) scale(.97)}
+}
+/* locker rounded corners */
+.locker-box,.locker-in,.locker-door{border-radius:22px}
+.locker-door{overflow:hidden}
+@media(max-width:640px){.locker-box,.locker-in,.locker-door{border-radius:18px}}
+/* mobile orb: smaller arc, clearly slides sideways on scroll */
+@media(max-width:767px){#planet-orb{width:150vw;max-width:640px}}
+</style>
+<script>
+/* v43 orb mobile slide: override transform with smaller arc travel */
+(()=>{const orb=document.querySelector("#planet-orb"),about=document.querySelector("#about");
+if(!orb||!about||!matchMedia("(max-width:767px)").matches)return;
+if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+let cur=0,target=0,raf=0;
+const smooth=t=>{t=Math.min(1,Math.max(0,t));return t*t*(3-2*t)};
+const lerp=(a,b,t)=>a+(b-a)*t;
+const calc=()=>{const end=Math.max(1,about.offsetTop+innerHeight*.4);
+  target=Math.min(1,Math.max(0,scrollY/end));kick()};
+const render=()=>{raf=0;cur+=(target-cur)*.09;const p=cur,e1=smooth(p/.6),e2=smooth((p-.6)/.4);
+  const x=lerp(-6,30,e1),y=lerp(72,38,e1)+e2*30,sc=lerp(1,1.08,e1)+e2*.15;
+  orb.style.transform=`translate(calc(-50% + ${x}vw),${y}%) scale(${sc})`;
+  orb.style.opacity=String(.92*(1-e2));
+  orb.style.filter=`blur(${e2*22}px) saturate(${1-e2*.3})`;
+  orb.style.setProperty("--orb-p",String(Math.max(e1*.6,e2)));
+  if(Math.abs(target-cur)>.0005)kick()};
+const kick=()=>{if(!raf)raf=requestAnimationFrame(render)};
+addEventListener("scroll",calc,{passive:true});addEventListener("resize",calc,{passive:true});
+calc();render();})();
 </script>
 </body>
 </html>
